@@ -74,20 +74,21 @@ const projects = [
         image: powerbiBanner,
 
         description:
-            "Interactive Power BI dashboard for RFM-based customer segmentation using DAX measures and dynamic business visualizations.",
+            "Built an interactive Power BI dashboard to analyze customer purchasing behavior using RFM segmentation, DAX measures, and dynamic visualizations for business insights.",
 
         highlights: [
-            "12+ DAX Measures",
-            "RFM Analysis",
-            "Interactive Dashboard",
-            "Dynamic Filters",
-            "Business KPIs",
+            "RFM Segmentation",
+            "6+ DAX Measures",
+            "4 KPI Cards",
+            "5+ Interactive Visuals",
+            "Dynamic Slicer",
         ],
 
         technologies: [
             "Power BI",
-            "Excel",
             "DAX",
+            "Power Query",
+            "Excel",
         ],
 
         github:
