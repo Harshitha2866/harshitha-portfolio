@@ -41,33 +41,39 @@ const projects = [
     },
 
     {
-        title: "TCP File Transfer System",
+        title: "TCP File Transfer System with Web Dashboard",
+
         image: tcpBanner,
 
         description:
-            "A client-server file transfer application developed in C using Winsock APIs with a custom protocol supporting secure and reliable communication.",
-
+            "Developed a TCP-based file transfer system in C using Winsock and extended it with a modern web dashboard built using Node.js and Express. Users can upload, download, browse, search, and delete files through an intuitive interface, showcasing TCP socket programming, REST API development, and full-stack integration.",
         highlights: [
-            "100 MB File Transfer",
-            "Automatic Retry",
-            "Custom Application Protocol",
-            "Upload / Download",
-            "Zero Data Corruption",
+            "Web-based File Upload",
+            "Download & Delete Files",
+            "File Listing Dashboard",
+            "REST API Integration",
+            "TCP Socket Communication",
+            "Live Deployment on Render"
         ],
 
         technologies: [
             "C",
-            "TCP",
             "Winsock",
-            "Socket Programming",
+            "TCP Socket Programming",
+            "Node.js",
+            "Express.js",
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "REST API",
+            "Multer"
         ],
 
         github:
             "https://github.com/Harshitha2866/tcp-file-transfer-system-c",
 
-        demo: "#",
+        demo: "https://tcp-file-transfer-system.onrender.com/",
     },
-
     {
         title: "Customer Segmentation Engine",
 
@@ -94,7 +100,6 @@ const projects = [
         github:
             "https://github.com/Harshitha2866/Customer-Segmentation-PowerBI",
 
-        demo: "#",
     },
 ];
 
