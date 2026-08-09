@@ -15,7 +15,7 @@ const projects = [
         image: libraryBanner,
 
         description:
-            "A full-stack web application developed to simplify library operations through an intuitive interface and efficient backend services.",
+            "Full-stack Library Management System with role-based Admin/User authentication, protected REST APIs, MySQL database integration and book borrowing/returning with real-time copy tracking.",
 
         highlights: [
             "Book Search & Filtering",
