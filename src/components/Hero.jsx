@@ -86,7 +86,7 @@ function Hero() {
 
                         <div>
                             <h3 className="text-3xl font-bold text-cyan-400">
-                                130+
+                                160+
                             </h3>
                             <p className="text-gray-400">
                                 DSA Problems
