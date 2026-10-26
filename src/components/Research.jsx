@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { FaBookOpen, FaFilePdf } from "react-icons/fa";
 
@@ -8,7 +9,6 @@ function Research() {
             className="bg-slate-900 text-white py-24 px-6"
         >
             <div className="max-w-6xl mx-auto">
-
                 <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -20,8 +20,8 @@ function Research() {
 
                     <p className="text-center text-gray-400 mt-5 max-w-3xl mx-auto">
                         Research work presented at an international conference,
-                        highlighting the application of mathematical concepts in
-                        neural network optimization.
+                        highlighting the application of mathematical concepts
+                        in neural network optimization.
                     </p>
                 </motion.div>
 
@@ -29,9 +29,7 @@ function Research() {
                     whileHover={{ y: -8 }}
                     className="mt-16 bg-slate-800 border border-slate-700 rounded-3xl p-10 shadow-xl hover:border-cyan-500/40 transition-all"
                 >
-
                     <div className="flex items-center gap-5">
-
                         <div className="bg-cyan-500/10 p-5 rounded-2xl">
                             <FaBookOpen className="text-5xl text-cyan-400" />
                         </div>
@@ -45,19 +43,17 @@ function Research() {
                                 ICAMSET 2024 • Dhanalakshmi Srinivasan University
                             </p>
                         </div>
-
                     </div>
 
                     <p className="text-gray-400 leading-8 mt-8">
-                        Presented research exploring the role of matrix operations,
-                        eigendecomposition, and linear algebra concepts in neural
-                        network optimization and modern machine learning systems.
+                        Presented an analysis of how eigendecomposition and
+                        matrix rank govern gradient-flow convergence in deep
+                        learning architectures to an audience of 200+ delegates
+                        at ICAMSET 2024.
                     </p>
 
                     <div className="mt-10 bg-slate-900 border border-slate-700 rounded-2xl p-6 flex items-center justify-between flex-wrap gap-5">
-
                         <div className="flex items-center gap-4">
-
                             <FaFilePdf className="text-red-500 text-4xl" />
 
                             <div>
@@ -69,7 +65,6 @@ function Research() {
                                     PDF Document
                                 </p>
                             </div>
-
                         </div>
 
                         <a
@@ -81,11 +76,8 @@ function Research() {
                             <FaFilePdf />
                             View Certificate
                         </a>
-
                     </div>
-
                 </motion.div>
-
             </div>
         </section>
     );
