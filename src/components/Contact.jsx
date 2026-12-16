@@ -1,5 +1,12 @@
+
 import { motion } from "framer-motion";
-import { FaEnvelope, FaPhone, FaGithub, FaLinkedin, FaMapMarkerAlt } from "react-icons/fa";
+import {
+    FaEnvelope,
+    FaPhone,
+    FaGithub,
+    FaLinkedin,
+    FaMapMarkerAlt,
+} from "react-icons/fa";
 
 function Contact() {
     const contacts = [
@@ -31,43 +38,79 @@ function Contact() {
             icon: <FaMapMarkerAlt />,
             title: "Location",
             value: "Narasaraopet, Andhra Pradesh",
-            link: "https://maps.google.com/?q=Narasaraopet,Andhra+Pradesh"
+            link: "https://maps.google.com/?q=Narasaraopet,Andhra+Pradesh",
         },
     ];
 
     return (
-        <section id="contact" className="py-24 bg-slate-900 text-white">
-            <div className="max-w-6xl mx-auto px-6">
+        <section
+            id="contact"
+            className="py-24 px-6 bg-[#E9E7E3] text-[#393936]"
+        >
+            <div className="max-w-6xl mx-auto">
 
-                <h2 className="text-5xl font-bold text-center">
-                    Contact <span className="text-cyan-400">Me</span>
-                </h2>
+                {/* Section Heading */}
 
-                <p className="text-gray-400 text-center mt-5">
-                    Feel free to connect with me.
-                </p>
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                >
+                    <p className="text-[#8E7982] uppercase tracking-[4px] text-center text-sm font-medium">
+                        Get In Touch
+                    </p>
 
-                <div className="grid md:grid-cols-2 gap-8 mt-16">
+                    <h2 className="text-4xl md:text-5xl font-bold text-center mt-4">
+                        Contact <span className="text-[#A18C94]">Me</span>
+                    </h2>
 
-                    {contacts.map((item, i) => (
+                    <p className="text-[#706D68] text-center mt-6 max-w-2xl mx-auto leading-8">
+                        Feel free to reach out for opportunities,
+                        collaborations, project discussions or simply
+                        to connect.
+                    </p>
+                </motion.div>
+
+                {/* Contact Cards */}
+
+                <div className="grid sm:grid-cols-2 gap-6 mt-16">
+
+                    {contacts.map((item, index) => (
                         <motion.a
-                            key={i}
-                            href={item.link || "#"}
-                            target={item.link?.startsWith("http") ? "_blank" : undefined}
-                            rel={item.link?.startsWith("http") ? "noopener noreferrer" : undefined}
-                            whileHover={{ y: -8 }}
-                            className="bg-slate-800 border border-slate-700 rounded-2xl p-6 flex items-center gap-5 hover:border-cyan-500 transition"
+                            key={item.title}
+                            href={item.link}
+                            target={
+                                item.link.startsWith("http")
+                                    ? "_blank"
+                                    : undefined
+                            }
+                            rel={
+                                item.link.startsWith("http")
+                                    ? "noopener noreferrer"
+                                    : undefined
+                            }
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{
+                                duration: 0.5,
+                                delay: index * 0.08,
+                            }}
+                            whileHover={{ y: -4 }}
+                            className="bg-[#F0EEEA] border border-[#D8D4CE] rounded-xl p-7 flex items-center gap-5 hover:border-[#A18C94]/60 hover:shadow-lg hover:shadow-[#393936]/5 transition-all duration-300"
                         >
-                            <div className="text-3xl text-cyan-400">
+
+                            <div className="w-12 h-12 shrink-0 rounded-lg bg-[#E5DFE0] flex items-center justify-center text-xl text-[#8E7982]">
                                 {item.icon}
                             </div>
 
-                            <div>
-                                <h3 className="font-semibold">
+                            <div className="min-w-0">
+                                <h3 className="font-semibold text-lg text-[#393936]">
                                     {item.title}
                                 </h3>
 
-                                <p className="text-gray-400">
+                                <p className="text-[#706D68] mt-1 break-words text-sm">
                                     {item.value}
                                 </p>
                             </div>
@@ -76,7 +119,6 @@ function Contact() {
                     ))}
 
                 </div>
-
             </div>
         </section>
     );

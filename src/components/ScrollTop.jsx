@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { FaArrowUp } from "react-icons/fa";
 
@@ -24,9 +25,11 @@ function ScrollTop() {
           behavior: "smooth",
         })
       }
-      className="fixed bottom-8 right-8 bg-cyan-500 text-black p-4 rounded-full shadow-xl hover:bg-cyan-400 transition z-50"
+      aria-label="Scroll to top"
+      title="Scroll to top"
+      className="fixed bottom-8 right-8 bg-[#83BDB5] text-[#121827] p-4 rounded-full shadow-lg hover:bg-[#B8DAD4] hover:-translate-y-1 transition-all duration-300 z-50"
     >
-      <FaArrowUp />
+      <FaArrowUp size={18} />
     </button>
   );
 }

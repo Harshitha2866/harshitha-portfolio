@@ -1,142 +1,152 @@
+
 import { motion } from "framer-motion";
-import { FaGraduationCap, FaLaptopCode, FaBullseye } from "react-icons/fa";
+import {
+    FaGraduationCap,
+    FaLaptopCode,
+    FaBullseye,
+} from "react-icons/fa";
 
 function About() {
+    const cards = [
+        {
+            icon: <FaGraduationCap />,
+            title: "Education",
+            content: (
+                <>
+                    <h4 className="text-xl font-semibold text-[#393936]">
+                        B.Tech – Artificial Intelligence & Data Science
+                    </h4>
+
+                    <p className="text-[#8E7982] mt-3 font-medium">
+                        Sri Vishnu Engineering College for Women
+                    </p>
+
+                    <p className="text-[#706D68] mt-2">
+                        2024 – 2028
+                    </p>
+
+                    <div className="mt-7 space-y-4">
+                        <div className="flex justify-between gap-3">
+                            <span className="text-[#706D68]">Current CGPA</span>
+                            <span className="text-[#8E7982] font-semibold">
+                                9.09 / 10
+                            </span>
+                        </div>
+
+                        <div className="flex justify-between gap-3">
+                            <span className="text-[#706D68]">Scholarships</span>
+                            <span className="text-[#8E7982] font-semibold text-right">
+                                Reliance & FFE
+                            </span>
+                        </div>
+
+                        <div className="flex justify-between gap-3">
+                            <span className="text-[#706D68]">Research</span>
+                            <span className="text-[#8E7982] font-semibold">
+                                Conference Paper
+                            </span>
+                        </div>
+                    </div>
+                </>
+            ),
+        },
+        {
+            icon: <FaLaptopCode />,
+            title: "Interests",
+            content: (
+                <ul className="space-y-4 text-[#706D68]">
+                    {[
+                        "Full Stack Development",
+                        "Artificial Intelligence",
+                        "Machine Learning",
+                        "Data Analytics",
+                        "Problem Solving",
+                    ].map((interest) => (
+                        <li key={interest} className="flex items-center gap-3">
+                            <span className="text-[#A18C94]">◆</span>
+                            {interest}
+                        </li>
+                    ))}
+                </ul>
+            ),
+        },
+        {
+            icon: <FaBullseye />,
+            title: "Career Goal",
+            content: (
+                <p className="text-[#706D68] leading-8">
+                    Passionate about continuous learning, solving real-world
+                    challenges, and building innovative technology solutions
+                    that create meaningful impact through collaboration and
+                    creativity.
+                </p>
+            ),
+        },
+    ];
+
     return (
         <section
             id="about"
-            className="bg-slate-950 text-white py-24 px-6"
+            className="bg-[#E2DFDA] text-[#393936] py-24 px-6"
         >
             <div className="max-w-6xl mx-auto">
 
-                <motion.h2
-                    initial={{ opacity: 0, y: 40 }}
+                {/* Heading */}
+
+                <motion.div
+                    initial={{ opacity: 0, y: 35 }}
                     whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="text-5xl font-bold text-center"
                 >
-                    About <span className="text-cyan-400">Me</span>
-                </motion.h2>
+                    <p className="text-[#8E7982] uppercase tracking-[4px] text-center text-sm font-medium">
+                        Get to know me
+                    </p>
 
-                <motion.p
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ delay: 0.2 }}
-                    className="text-center text-gray-400 mt-6 max-w-3xl mx-auto leading-8"
-                >
-                    I'm <span className="text-cyan-400 font-semibold">Harshitha Minnikanti</span>,
-                    an Artificial Intelligence & Data Science undergraduate student with a passion
-                    for learning, innovation and creating technology-driven solutions.
-                    I enjoy exploring diverse areas of computing, working on impactful
-                    projects and continuously expanding my knowledge through practical
-                    experience and lifelong learning.
-                </motion.p>
+                    <h2 className="text-4xl md:text-5xl font-bold text-center mt-4 text-[#393936]">
+                        About <span className="text-[#A18C94]">Me</span>
+                    </h2>
 
-                <div className="grid md:grid-cols-3 gap-8 mt-16">
+                    <p className="text-center text-[#706D68] mt-6 max-w-3xl mx-auto leading-8">
+                        I'm Harshitha Minnikanti, an Artificial Intelligence
+                        & Data Science undergraduate student with a passion
+                        for learning, innovation and creating technology-driven
+                        solutions. I enjoy exploring diverse areas of computing,
+                        working on practical projects and continuously expanding
+                        my knowledge.
+                    </p>
+                </motion.div>
 
-                    {/* Card 1 */}
+                {/* About Cards */}
 
-                    <motion.div
-                        whileHover={{ y: -10 }}
-                        className="bg-slate-900 border border-slate-800 rounded-2xl p-8"
-                    >
-                        <FaGraduationCap className="text-5xl text-cyan-400 mb-6" />
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
 
-                        <h3 className="text-2xl font-bold mb-6">
-                            Education
-                        </h3>
-
-                        <h4 className="text-xl font-semibold">
-                            B.Tech – Artificial Intelligence & Data Science
-                        </h4>
-
-                        <p className="text-cyan-400 mt-2">
-                            Shri Vishnu Engineering College for Women
-                        </p>
-
-                        <p className="text-gray-400 mt-2">
-                            2024 – 2028
-                        </p>
-
-                        <div className="mt-6 space-y-3">
-
-                            <div className="flex justify-between">
-                                <span className="text-gray-400">Current CGPA</span>
-                                <span className="text-cyan-400 font-semibold">
-                                    9.09 / 10
-                                </span>
+                    {cards.map((card, index) => (
+                        <motion.div
+                            key={card.title}
+                            initial={{ opacity: 0, y: 40 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{
+                                duration: 0.5,
+                                delay: index * 0.15,
+                            }}
+                            whileHover={{ y: -5 }}
+                            className="bg-[#F0EEEA] border border-[#D8D4CE] rounded-xl p-8 hover:border-[#A18C94]/60 hover:shadow-lg hover:shadow-[#393936]/5 transition-all duration-300"
+                        >
+                            <div className="text-3xl text-[#A18C94] mb-6">
+                                {card.icon}
                             </div>
 
-                            <div className="flex justify-between">
-                                <span className="text-gray-400">Scholarships</span>
-                                <span className="text-cyan-400 font-semibold">
-                                    Reliance & FFE
-                                </span>
-                            </div>
+                            <h3 className="text-2xl font-bold mb-6 text-[#393936]">
+                                {card.title}
+                            </h3>
 
-                            <div className="flex justify-between">
-                                <span className="text-gray-400">Research</span>
-                                <span className="text-cyan-400 font-semibold">
-                                    1 Conference Paper
-                                </span>
-                            </div>
-
-                        </div>
-
-                    </motion.div>
-
-
-                    {/* Card 2 */}
-
-                    <motion.div
-                        whileHover={{ y: -10 }}
-                        className="bg-slate-900 border border-slate-800 rounded-2xl p-8"
-                    >
-
-                        <FaLaptopCode className="text-5xl text-cyan-400 mb-6" />
-
-                        <h3 className="text-2xl font-bold mb-4">
-                            Interests
-                        </h3>
-
-                        <p className="text-gray-400 leading-8">
-                            • Full Stack Development
-                            <br />
-                            • Artificial Intelligence
-                            <br />
-                            • Machine Learning
-                            <br />
-                            • Data Analytics
-                            <br />
-                            • Problem Solving
-                        </p>
-
-                    </motion.div>
-
-                    {/* Card 3 */}
-
-                    <motion.div
-                        whileHover={{ y: -10 }}
-                        className="bg-slate-900 border border-slate-800 rounded-2xl p-8"
-                    >
-
-                        <FaBullseye className="text-5xl text-cyan-400 mb-6" />
-
-                        <h3 className="text-2xl font-bold mb-4">
-                            Career Goal
-                        </h3>
-
-                        <p className="text-gray-400 leading-8">
-                            Passionate about continuous learning,
-                            solving real-world challenges, and building
-                            innovative technology solutions that create
-                            meaningful impact through collaboration and creativity.
-                        </p>
-
-                    </motion.div>
+                            {card.content}
+                        </motion.div>
+                    ))}
 
                 </div>
-
             </div>
         </section>
     );

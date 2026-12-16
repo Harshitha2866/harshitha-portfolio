@@ -1,3 +1,4 @@
+
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import { motion } from "framer-motion";
 
@@ -13,25 +14,28 @@ function SocialBar() {
         href="https://github.com/Harshitha2866"
         target="_blank"
         rel="noreferrer"
-        className="bg-slate-800 p-4 rounded-full text-cyan-400 hover:bg-cyan-500 hover:text-black transition"
+        aria-label="GitHub"
+        className="bg-[#1C293B] p-4 rounded-full text-[#83BDB5] border border-slate-700/70 hover:bg-[#83BDB5] hover:text-[#121827] hover:-translate-y-1 transition-all duration-300"
       >
-        <FaGithub />
+        <FaGithub size={20} />
       </a>
 
       <a
         href="https://www.linkedin.com/in/harshitha-minnikanti-24a682354/"
         target="_blank"
         rel="noreferrer"
-        className="bg-slate-800 p-4 rounded-full text-cyan-400 hover:bg-cyan-500 hover:text-black transition"
+        aria-label="LinkedIn"
+        className="bg-[#1C293B] p-4 rounded-full text-[#83BDB5] border border-slate-700/70 hover:bg-[#83BDB5] hover:text-[#121827] hover:-translate-y-1 transition-all duration-300"
       >
-        <FaLinkedin />
+        <FaLinkedin size={20} />
       </a>
 
       <a
         href="mailto:harshitha280606@gmail.com"
-        className="bg-slate-800 p-4 rounded-full text-cyan-400 hover:bg-cyan-500 hover:text-black transition"
+        aria-label="Email"
+        className="bg-[#1C293B] p-4 rounded-full text-[#83BDB5] border border-slate-700/70 hover:bg-[#83BDB5] hover:text-[#121827] hover:-translate-y-1 transition-all duration-300"
       >
-        <FaEnvelope />
+        <FaEnvelope size={20} />
       </a>
     </motion.div>
   );

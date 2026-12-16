@@ -1,94 +1,202 @@
-import { motion } from "framer-motion";
-import {
-  FaCertificate,
-  FaExternalLinkAlt,
-} from "react-icons/fa";
 
-const certifications = [
-  {
-    title: "NPTEL – Database Management System",
-    issuer: "NPTEL • IIT Kharagpur",
-    file: "/nptel-dbms.pdf",
-  },
-  {
-    title: "Programming using Java",
-    issuer: "Infosys Springboard",
-    file: "/infosys-java.pdf",
-  },
-  {
-    title: "Data Analytics Job Simulation",
-    issuer: "Deloitte (Forage)",
-    file: "/deloitte.pdf",
-  },
-  {
-    title: "Artificial Intelligence Internship",
-    issuer: "Talent Trek",
-    file: "/ai-internship.pdf",
-  },
+import { motion } from "framer-motion";
+import { FaCertificate, FaExternalLinkAlt } from "react-icons/fa";
+
+const professionalCertifications = [
+    {
+        title: "Data Analytics Job Simulation",
+        organization: "Deloitte – Forage",
+        date: "July 2025",
+        file: "/certificates/Deloitte.pdf",
+    },
+    {
+        title: "AI for Everyone",
+        organization: "DeepLearning.AI – Coursera",
+        date: "August 2026",
+        file: "/certificates/AI%20For%20Everyone.png",
+    },
+    {
+        title: "Artificial Intelligence Internship",
+        organization: "Talent Trek",
+        date: "December 2025",
+        file: "/certificates/AI%20internship.png",
+    },
+    {
+        title: "Adobe University Hackathon",
+        organization: "Adobe – Unstop",
+        date: "August 2026",
+        file: "/certificates/adobe%20hackathon%20certiificate.pdf",
+    },
+    {
+        title: "Amaravati Quantum Valley Hackathon 2025",
+        organization: "Sri Vishnu Engineering College for Women",
+        date: "September 2025",
+        file: "/certificates/Quantam%20Hackathon.jpg",
+    },
 ];
 
-function Certifications() {
-  return (
-    <section
-      id="certifications"
-      className="bg-slate-800 text-white py-24 px-6"
-    >
-      <div className="max-w-7xl mx-auto">
+const nptelCertifications = [
+    {
+        title: "Cloud Computing",
+        organization: "NPTEL – IIT Kharagpur",
+        score: "Elite – 81%",
+        file: "/certificates/cloud-computing.pdf",
+    },
+    {
+        title: "Introduction to Internet of Things",
+        organization: "NPTEL – IIT Kharagpur",
+        score: "Elite – 76%",
+        file: "/certificates/introduction-to-iot.pdf",
+    },
+    {
+        title: "Database Management Systems",
+        organization: "NPTEL",
+        score: "42%",
+        file: "/certificates/dbms.pdf",
+    },
+];
 
-        <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-5xl font-bold text-center"
+function CertificateRow({ cert, index, showScore = false }) {
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: index * 0.08 }}
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-5 border-b border-[#D8D4CE] last:border-b-0"
         >
-          <span className="text-cyan-400">Certifications</span>
-        </motion.h2>
+            <div className="flex items-start gap-3">
+                <FaCertificate className="text-[#A18C94] mt-1 shrink-0" />
 
-        <p className="text-center text-gray-400 mt-5 max-w-3xl mx-auto">
-          Professional certifications and technical learning that
-          strengthen my knowledge across software development,
-          artificial intelligence, and data analytics.
-        </p>
+                <div>
+                    <h4 className="font-semibold text-[#393936]">
+                        {cert.title}
+                    </h4>
 
-        <div className="grid md:grid-cols-2 gap-8 mt-16">
+                    <p className="text-sm text-[#706D68] mt-1">
+                        {cert.organization}
+                    </p>
 
-          {certifications.map((cert, index) => (
+                    {cert.date && (
+                        <p className="text-xs text-[#8E8983] mt-1">
+                            {cert.date}
+                        </p>
+                    )}
+                </div>
+            </div>
 
-            <motion.div
-              key={index}
-              whileHover={{ y: -8, scale: 1.02 }}
-              className="bg-slate-900 border border-slate-700 rounded-2xl p-8 hover:border-cyan-500 transition"
-            >
+            <div className="flex items-center justify-between sm:justify-end gap-5 sm:shrink-0">
+                {showScore && (
+                    <span className="text-sm font-semibold text-[#8E7982]">
+                        {cert.score}
+                    </span>
+                )}
 
-              <FaCertificate className="text-5xl text-cyan-400 mb-6" />
+                <a
+                    href={cert.file}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[#8E7982] hover:text-[#70616A] transition-colors whitespace-nowrap"
+                >
+                    View Certificate
+                    <FaExternalLinkAlt className="text-xs" />
+                </a>
+            </div>
+        </motion.div>
+    );
+}
 
-              <h3 className="text-2xl font-bold">
-                {cert.title}
-              </h3>
+function Certifications() {
+    return (
+        <section
+            id="certifications"
+            className="bg-[#E2DFDA] text-[#393936] py-20 px-6"
+        >
+            <div className="max-w-4xl mx-auto">
 
-              <p className="text-gray-400 mt-3">
-                {cert.issuer}
-              </p>
+                {/* Section Heading */}
 
-              <a
-                href={cert.file}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-8 bg-cyan-500 hover:bg-cyan-400 text-black px-6 py-3 rounded-xl font-semibold transition"
-              >
-                <FaExternalLinkAlt />
-                View Certificate
-              </a>
+                <motion.div
+                    initial={{ opacity: 0, y: 25 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                >
+                    <p className="text-[#8E7982] uppercase tracking-[4px] text-center text-sm font-medium">
+                        Learning & Development
+                    </p>
 
-            </motion.div>
+                    <h2 className="text-4xl md:text-5xl font-bold text-center mt-4">
+                        My <span className="text-[#A18C94]">Certifications</span>
+                    </h2>
 
-          ))}
+                    <p className="text-[#706D68] text-center mt-5 max-w-2xl mx-auto leading-7">
+                        Professional learning, technical certifications
+                        and hackathon experiences that support my growth
+                        in technology.
+                    </p>
+                </motion.div>
 
-        </div>
+                {/* Professional Certifications */}
 
-      </div>
-    </section>
-  );
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    className="mt-12 bg-[#F0EEEA] border border-[#D8D4CE] rounded-2xl p-6 md:p-8 shadow-sm"
+                >
+                    <h3 className="text-xl md:text-2xl font-bold mb-2">
+                        Professional & Technical
+                    </h3>
+
+                    <p className="text-sm text-[#706D68] mb-2">
+                        Industry learning, AI training and hackathon participation
+                    </p>
+
+                    <div className="border-t border-[#D8D4CE] mt-4">
+                        {professionalCertifications.map((cert, index) => (
+                            <CertificateRow
+                                key={cert.title}
+                                cert={cert}
+                                index={index}
+                            />
+                        ))}
+                    </div>
+                </motion.div>
+
+                {/* NPTEL Certifications */}
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    className="mt-6 bg-[#F0EEEA] border border-[#D8D4CE] rounded-2xl p-6 md:p-8 shadow-sm"
+                >
+                    <h3 className="text-xl md:text-2xl font-bold mb-2">
+                        NPTEL Certifications
+                    </h3>
+
+                    <p className="text-sm text-[#706D68] mb-2">
+                        Online courses and academic learning
+                    </p>
+
+                    <div className="border-t border-[#D8D4CE] mt-4">
+                        {nptelCertifications.map((cert, index) => (
+                            <CertificateRow
+                                key={cert.title}
+                                cert={cert}
+                                index={index}
+                                showScore={true}
+                            />
+                        ))}
+                    </div>
+                </motion.div>
+
+            </div>
+        </section>
+    );
 }
 
 export default Certifications;
